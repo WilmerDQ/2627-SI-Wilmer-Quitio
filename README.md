@@ -14,7 +14,8 @@
 | **Repositorio y entorno** | Completado | Repositorio clonado y sincronizado con GitHub; guía oficial archivada en `guia/`. |
 | **Análisis de la guía y hoja de ruta** | Completado | Documentado en este `README.md`. |
 | **Organización / Empresa objetivo** | **Definida** | **GAD Parroquial de Pungalá** (Gobierno Autónomo Descentralizado Parroquial Rural de Pungalá — entidad pública). Las pruebas técnicas se realizarán exclusivamente en entornos controlados y simulados basados en este escenario. |
-| **Ejecución de actividades (Fases 1–9)** | **No iniciada** | Escenario definido; listo para comenzar la Fase 1. |
+| **Estructura de entregas (`entregas/`)** | **Completado** | Creadas 4 entregas parciales e incrementales con sus subcarpetas (`documento/`, `presentacion/`, `guion-video/`, `evidencias/`), `.gitkeep` y `README.md` de alcance por etapa. |
+| **Ejecución de actividades (Fases 1–9)** | **No iniciada** | Escenario y estructura listos; contenido técnico pendiente de iniciar en la Entrega 1. |
 
 > **Nota importante:** Ninguna de las actividades técnicas ni entregables de las Fases 1 a 9 se ha ejecutado todavía. Todo el desarrollo posterior se hará sobre entornos controlados/simulados modelados a partir del **GAD Parroquial de Pungalá**, respetando el principio ético de no intervenir sistemas reales sin autorización expresa.
 
@@ -148,22 +149,17 @@ El informe final deberá seguir la estructura oficial de la Universidad Estatal 
 
 ---
 
-## 5. Hoja de Ruta del Proyecto
+## 5. Plan de Entregas Incrementales y Hoja de Ruta
 
-> **Escenario seleccionado:** **GAD Parroquial de Pungalá** (entidad pública). Listo para iniciar la **Etapa 1 (Fase 1)**.
+> **Escenario seleccionado:** **GAD Parroquial de Pungalá** (entidad pública). El proyecto se ejecutará en **4 entregas parciales e incrementales** dentro de `entregas/`, cada una compuesta por `documento/` (informe UEA), `presentacion/` (diapositivas), `guion-video/` (guion cronometrado) y `evidencias/` (diagramas, matrices, scripts y capturas).
 
-| Etapa | Semanas sugeridas | Actividades | Entregable principal | Estado |
+| Entrega / Bloque | Semanas sugeridas | Secciones de la guía cubiertas | Carpeta y alcance | Estado |
 | :--- | :---: | :--- | :--- | :---: |
-| **Etapa 0 — Preparación** | Semana 1 | Configurar repo, archivar guía y analizar alcance | `guia/` + `README.md` | **Completado** |
-| **Etapa 0.5 — Definición del caso** | Semana 1 | Elegir organización objetivo (**GAD Parroquial de Pungalá**) | Entidad seleccionada en `README.md` | **Completado** |
-| **Etapa 1 — Entorno y activos** | Semanas 2–3 | Fase 1 (1.1–1.5) | Contexto, inventario CIA y diagrama general | `[ ]` Pendiente |
-| **Etapa 2 — Fundamentos y riesgos** | Semanas 4–6 | Fase 2 (2.1–2.4) y Fase 3 (3.1–3.4) | Estándares, tabla activo-control y matriz de riesgos priorizada | `[ ]` Pendiente |
-| **Etapa 3 — Seguridad Web** | Semanas 7–8 | Fase 4 (4.1–4.7) | Arquitectura web, análisis OWASP, pruebas en lab y controles | `[ ]` Pendiente |
-| **Etapa 4 — Seguridad en BD** | Semanas 9–10 | Fase 5 (5.1–5.6) | Roles/privilegios, SQLi preventivo y scripts/controles BD | `[ ]` Pendiente |
-| **Etapa 5 — Seguridad LAN y Wi-Fi** | Semanas 11–12 | Fase 6 (6.1–6.6) | Topología simulada, VLAN/ACL y diseño Wi-Fi seguro | `[ ]` Pendiente |
-| **Etapa 6 — Tráfico y monitoreo** | Semana 13 | Fase 7 (7.1–7.5) | Capturas Wireshark/simulador, tabla de análisis y logs | `[ ]` Pendiente |
-| **Etapa 7 — Propuesta integral** | Semanas 14–15 | Fase 8 (8.1–8.4) | Propuesta consolidada (13 puntos) y diagrama final | `[ ]` Pendiente |
-| **Etapa 8 — Informe y video** | Semana 16 | Fase 9 (9.1–9.3) | Informe UEA (APA 7) + anexos + video (10–15 min) | `[ ]` Pendiente |
+| **Preparación y escenario** | Semana 1 | Repositorio, guía oficial, hoja de ruta, **GAD Parroquial de Pungalá** y estructura `entregas/` | [`guia/`](guia/) · [`README.md`](README.md) | **Completado** |
+| **Entrega 1 — Fundamentos y riesgos** | Semanas 2–6 | **Fases 1, 2 y 3** (1.1–1.5, 2.1–2.4, 3.1–3.4): entorno, activos CIA, estándares y matriz de riesgos | [`entregas/entrega-1-fundamentos-y-riesgos/`](entregas/entrega-1-fundamentos-y-riesgos/README.md) | `[ ]` Pendiente |
+| **Entrega 2 — Seguridad web** | Semanas 7–8 | **Fase 4** (4.1–4.7): arquitectura web, superficie de ataque, análisis OWASP en laboratorio y desarrollo seguro | [`entregas/entrega-2-seguridad-web/`](entregas/entrega-2-seguridad-web/README.md) | `[ ]` Pendiente |
+| **Entrega 3 — Seguridad en bases de datos** | Semanas 9–10 | **Fase 5** (5.1–5.6): activos de BD, roles/mínimo privilegio, prevención SQLi, backups y hardening | [`entregas/entrega-3-seguridad-bases-datos/`](entregas/entrega-3-seguridad-bases-datos/README.md) | `[ ]` Pendiente |
+| **Entrega 4 — Redes LAN/Wi-Fi + propuesta final** | Semanas 11–16 | **Fases 6, 7, 8 y 9** (6.1–6.6, 7.1–7.5, 8.1–8.4, 9.1–9.3): redes LAN/Wi-Fi, tráfico/logs, propuesta integral, informe final UEA y video (10–15 min) | [`entregas/entrega-4-redes-y-propuesta-final/`](entregas/entrega-4-redes-y-propuesta-final/README.md) | `[ ]` Pendiente |
 
 ---
 
@@ -171,9 +167,32 @@ El informe final deberá seguir la estructura oficial de la Universidad Estatal 
 
 ```text
 2627-SI-Wilmer-Quitio/
+├── entregas/
+│   ├── entrega-1-fundamentos-y-riesgos/
+│   │   ├── documento/.gitkeep         # Informe de avance 1 (formato UEA)
+│   │   ├── evidencias/.gitkeep        # Diagramas, tablas CIA y matriz de riesgos
+│   │   ├── guion-video/.gitkeep       # Guion cronometrado de exposición
+│   │   ├── presentacion/.gitkeep      # Diapositivas de apoyo
+│   │   └── README.md                  # Alcance: Fases 1, 2 y 3
+│   ├── entrega-2-seguridad-web/
+│   │   ├── documento/.gitkeep         # Informe de avance 2 (formato UEA)
+│   │   ├── evidencias/.gitkeep        # Arquitectura web, capturas de lab y checklist OWASP
+│   │   ├── guion-video/.gitkeep       # Guion cronometrado de exposición
+│   │   ├── presentacion/.gitkeep      # Diapositivas de apoyo
+│   │   └── README.md                  # Alcance: Fase 4
+│   ├── entrega-3-seguridad-bases-datos/
+│   │   ├── documento/.gitkeep         # Informe de avance 3 (formato UEA)
+│   │   ├── evidencias/.gitkeep        # Scripts SQL, matrices de privilegios y capturas
+│   │   ├── guion-video/.gitkeep       # Guion cronometrado de exposición
+│   │   ├── presentacion/.gitkeep      # Diapositivas de apoyo
+│   │   └── README.md                  # Alcance: Fase 5
+│   └── entrega-4-redes-y-propuesta-final/
+│       ├── documento/.gitkeep         # Informe final consolidado (formato UEA)
+│       ├── evidencias/.gitkeep        # Simulaciones LAN/Wi-Fi, tráfico, diagrama final y enlace video
+│       ├── guion-video/.gitkeep       # Guion cronometrado final (10–15 min)
+│       ├── presentacion/.gitkeep      # Diapositivas finales del proyecto
+│       └── README.md                  # Alcance: Fases 6, 7, 8 y 9
 ├── guia/
 │   └── Guia_Practicas_01_Seguridad_Informatica.pdf   # Guía oficial UEA
 └── README.md                                         # Análisis de la guía, estado y hoja de ruta
 ```
-
-*(Conforme avancemos en cada etapa, se agregarán carpetas organizadas por fase para diagramas, matrices, scripts SQL, simulaciones de red, evidencias e informe final).*
