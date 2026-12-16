@@ -1,0 +1,56 @@
+# ==============================================================================
+# Graphify — caché temporal y sidecars locales (no versionar)
+# (Se mantienen versionados: graph.json, GRAPH_REPORT.md, graph.html, wiki/,
+#  manifest.json y .graphify_labels.json como memoria persistente del proyecto)
+# ==============================================================================
+graphify-out/cache/
+graphify-out/.graphify_python
+graphify-out/.graphify_root
+graphify-out/.graphify_detect.json
+graphify-out/.graphify_extract.json
+graphify-out/.graphify_ast.json
+graphify-out/.graphify_semantic.json
+graphify-out/.graphify_semantic_new.json
+graphify-out/.graphify_analysis.json
+graphify-out/.graphify_cached.json
+graphify-out/.graphify_uncached.txt
+graphify-out/.graphify_partial.txt
+graphify-out/.graphify_chunk_*.json
+graphify-out/.needs_update
+
+# ==============================================================================
+# Archivos de sistema operativo
+# ==============================================================================
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+Desktop.ini
+desktop.ini
+$RECYCLE.BIN/
+
+# macOS / Linux
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+*~
+
+# ==============================================================================
+# Archivos temporales de Office / editores / Python
+# ==============================================================================
+~$*.doc
+~$*.docx
+~$*.xls
+~$*.xlsx
+~$*.ppt
+~$*.pptx
+*.tmp
+*.bak
+*.swp
+*.swo
+__pycache__/
+*.py[cod]
+.venv/
+venv/

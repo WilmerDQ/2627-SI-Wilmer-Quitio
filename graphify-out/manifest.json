@@ -1,0 +1,86 @@
+{
+  "README.md": {
+    "mtime": 1797441328.2730837,
+    "seen": 1797443634.0773048,
+    "ast_hash": "e4c0058814d84355dd5a61e5a0686af3",
+    "semantic_hash": "e4c0058814d84355dd5a61e5a0686af3"
+  },
+  "entregas/entrega-1-fundamentos-y-riesgos/README.md": {
+    "mtime": 1797441328.2581236,
+    "seen": 1797443634.0773103,
+    "ast_hash": "d51cc99c52ad9b2e6a4f72349f7c9a0e",
+    "semantic_hash": "d51cc99c52ad9b2e6a4f72349f7c9a0e"
+  },
+  "entregas/entrega-1-fundamentos-y-riesgos/documento/informe-avance-1-uea.md": {
+    "mtime": 1797441231.829103,
+    "seen": 1797443634.077313,
+    "ast_hash": "5f78e3cbfa290d152650a8adf5b50bd8",
+    "semantic_hash": "5f78e3cbfa290d152650a8adf5b50bd8"
+  },
+  "entregas/entrega-1-fundamentos-y-riesgos/evidencias/inventario-activos-cia.md": {
+    "mtime": 1797441097.164315,
+    "seen": 1797443634.0773146,
+    "ast_hash": "8e1053f1c664ab33a413e6446550f2ba",
+    "semantic_hash": "8e1053f1c664ab33a413e6446550f2ba"
+  },
+  "entregas/entrega-1-fundamentos-y-riesgos/evidencias/matriz-riesgos.md": {
+    "mtime": 1797441097.2824135,
+    "seen": 1797443634.077316,
+    "ast_hash": "c1bf166320e36593a9d39a9b578c1a63",
+    "semantic_hash": "c1bf166320e36593a9d39a9b578c1a63"
+  },
+  "entregas/entrega-1-fundamentos-y-riesgos/evidencias/tabla-activo-amenaza-control.md": {
+    "mtime": 1797441097.2008712,
+    "seen": 1797443634.0773172,
+    "ast_hash": "9f9d8bcbdd3aa07245ea57177a9760db",
+    "semantic_hash": "9f9d8bcbdd3aa07245ea57177a9760db"
+  },
+  "entregas/entrega-1-fundamentos-y-riesgos/guion-video/guion-cronometrado-entrega-1.md": {
+    "mtime": 1797441307.723472,
+    "seen": 1797443634.0773184,
+    "ast_hash": "0ab8153a0721e262c7d3f781bbf77562",
+    "semantic_hash": "0ab8153a0721e262c7d3f781bbf77562"
+  },
+  "entregas/entrega-1-fundamentos-y-riesgos/presentacion/presentacion-entrega-1.html": {
+    "mtime": 1797441307.684575,
+    "seen": 1797443634.0773194,
+    "ast_hash": "f62dff66910a26d5d50240e110580a2e",
+    "semantic_hash": "f62dff66910a26d5d50240e110580a2e"
+  },
+  "entregas/entrega-1-fundamentos-y-riesgos/presentacion/presentacion-entrega-1.md": {
+    "mtime": 1797441307.705519,
+    "seen": 1797443634.0773208,
+    "ast_hash": "927cc28ce22bb550f832522bb8cc9902",
+    "semantic_hash": "927cc28ce22bb550f832522bb8cc9902"
+  },
+  "entregas/entrega-2-seguridad-web/README.md": {
+    "mtime": 1797440814.3177798,
+    "seen": 1797443634.0773218,
+    "ast_hash": "c69bd7ac883261f59026cac6d88be99b",
+    "semantic_hash": "c69bd7ac883261f59026cac6d88be99b"
+  },
+  "entregas/entrega-3-seguridad-bases-datos/README.md": {
+    "mtime": 1797440814.406484,
+    "seen": 1797443634.077323,
+    "ast_hash": "0d9c766fdd4e36815692875b94ac94ae",
+    "semantic_hash": "0d9c766fdd4e36815692875b94ac94ae"
+  },
+  "entregas/entrega-4-redes-y-propuesta-final/README.md": {
+    "mtime": 1797440814.4687285,
+    "seen": 1797443634.0773244,
+    "ast_hash": "b0d7600516087b82818b3bafacaa38b1",
+    "semantic_hash": "b0d7600516087b82818b3bafacaa38b1"
+  },
+  "guia/Guia_Practicas_01_Seguridad_Informatica.pdf": {
+    "mtime": 1797440274.9597633,
+    "seen": 1797443634.0773256,
+    "ast_hash": "081ae94609386aaec2832a2e6e002f77",
+    "semantic_hash": "081ae94609386aaec2832a2e6e002f77"
+  },
+  "entregas/entrega-1-fundamentos-y-riesgos/evidencias/diagrama-entorno-tecnologico.svg": {
+    "mtime": 1797441169.4460819,
+    "seen": 1797443634.0773265,
+    "ast_hash": "b4c839f7dbe48d34106afc90fc8fc9fa",
+    "semantic_hash": "b4c839f7dbe48d34106afc90fc8fc9fa"
+  }
+}
