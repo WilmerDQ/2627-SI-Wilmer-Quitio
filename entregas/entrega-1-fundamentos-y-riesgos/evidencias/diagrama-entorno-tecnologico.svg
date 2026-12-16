@@ -1,0 +1,164 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1360 820" width="1360" height="820" font-family="Segoe UI, Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#D97706"/>
+    </marker>
+    <marker id="arrowPurple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7C3AED"/>
+    </marker>
+    <filter id="shadow" x="-2%" y="-2%" width="104%" height="106%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <!-- Canvas background -->
+  <rect width="1360" height="820" fill="#F8FAFC" rx="12"/>
+
+  <!-- Header -->
+  <rect x="24" y="18" width="1312" height="52" rx="10" fill="#0F4C5C" filter="url(#shadow)"/>
+  <text x="680" y="42" text-anchor="middle" fill="#FFFFFF" font-size="16" font-weight="700">DIAGRAMA GENERAL DEL ENTORNO TECNOLÓGICO — GAD PARROQUIAL RURAL DE PUNGALÁ</text>
+  <text x="680" y="60" text-anchor="middle" fill="#CBD5E1" font-size="11.5">Escenario organizacional controlado (UEA · Seguridad Informática · Entrega 1 — Actividad 1.5)</text>
+
+  <!-- Zone 1: External / Internet -->
+  <rect x="24" y="88" width="1312" height="122" rx="10" fill="#EFF6FF" stroke="#3B82F6" stroke-width="2" stroke-dasharray="6,4"/>
+  <text x="42" y="109" fill="#1E3A8A" font-size="12" font-weight="700">ZONA EXTERNA — INTERNET, CIUDADANÍA Y SERVICIOS EN LA NUBE</text>
+
+  <rect x="44" y="122" width="290" height="72" rx="8" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="189" y="143" text-anchor="middle" fill="#1E293B" font-size="12.5" font-weight="700">Ciudadanos (26 Comunidades)</text>
+  <text x="189" y="161" text-anchor="middle" fill="#475569" font-size="11">Portal LOTAIP y Trámites en Línea</text>
+  <text x="189" y="178" text-anchor="middle" fill="#2563EB" font-size="10.5" font-weight="600">Conexión HTTPS / TLS 1.3</text>
+
+  <rect x="358" y="122" width="295" height="72" rx="8" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="505" y="143" text-anchor="middle" fill="#1E293B" font-size="12.5" font-weight="700">Plataformas Estatales (ACT-15)</text>
+  <text x="505" y="161" text-anchor="middle" fill="#475569" font-size="11">SERCOP · eSIGEF · Quipux · Contraloría</text>
+  <text x="505" y="178" text-anchor="middle" fill="#2563EB" font-size="10.5" font-weight="600">Control: Autenticación MFA obligatoria</text>
+
+  <rect x="678" y="122" width="305" height="72" rx="8" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="830" y="143" text-anchor="middle" fill="#1E293B" font-size="12.5" font-weight="700">Nube Institucional (ACT-14)</text>
+  <text x="830" y="161" text-anchor="middle" fill="#475569" font-size="11">Correo Oficial (SPF/DKIM/DMARC)</text>
+  <text x="830" y="178" text-anchor="middle" fill="#2563EB" font-size="10.5" font-weight="600">Respaldos cifrados externos (Regla 3-2-1)</text>
+
+  <rect x="1008" y="122" width="308" height="72" rx="8" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="1162" y="143" text-anchor="middle" fill="#1E293B" font-size="12.5" font-weight="700">Técnicos de Campo (ACT-13)</text>
+  <text x="1162" y="161" text-anchor="middle" fill="#475569" font-size="11">Laptops y móviles en sectores Pungalá/Alao/Puruhay</text>
+  <text x="1162" y="178" text-anchor="middle" fill="#2563EB" font-size="10.5" font-weight="600">Cifrado BitLocker + Túnel VPN seguro</text>
+
+  <!-- Perimeter Firewall -->
+  <rect x="340" y="242" width="680" height="64" rx="10" fill="#FEF2F2" stroke="#DC2626" stroke-width="2.2" filter="url(#shadow)"/>
+  <text x="680" y="266" text-anchor="middle" fill="#991B1B" font-size="13.5" font-weight="700">ROUTER / FIREWALL PERIMETRAL PROPUESTO (ENLACE ISP)</text>
+  <text x="680" y="286" text-anchor="middle" fill="#7F1D1D" font-size="11.5">Filtrado por ACL · Separación DMZ / LAN · Concentrador VPN · WAF Básico · Registro Central de Logs</text>
+
+  <!-- Arrows External -> Firewall -->
+  <path d="M 189 194 L 189 224 L 460 224 L 460 242" fill="none" stroke="#2563EB" stroke-width="2" marker-end="url(#arrowBlue)"/>
+  <path d="M 505 194 L 505 242" fill="none" stroke="#2563EB" stroke-width="2" marker-end="url(#arrowBlue)"/>
+  <path d="M 830 194 L 830 242" fill="none" stroke="#2563EB" stroke-width="2" marker-end="url(#arrowBlue)"/>
+  <path d="M 1162 194 L 1162 224 L 910 224 L 910 242" fill="none" stroke="#2563EB" stroke-width="2" stroke-dasharray="5,4" marker-end="url(#arrowBlue)"/>
+
+  <!-- Zone 2: DMZ -->
+  <rect x="24" y="340" width="320" height="352" rx="10" fill="#FFFBEB" stroke="#D97706" stroke-width="2"/>
+  <text x="42" y="364" fill="#92400E" font-size="12" font-weight="700">ZONA DMZ — SERVICIOS WEB</text>
+
+  <rect x="44" y="382" width="280" height="128" rx="8" fill="#FFFFFF" stroke="#D97706" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="184" y="404" text-anchor="middle" fill="#1E293B" font-size="12.5" font-weight="700">Servidor Web y Apps (ACT-04)</text>
+  <text x="58" y="426" fill="#334155" font-size="11">• Portal Institucional y LOTAIP (ACT-07)</text>
+  <text x="58" y="445" fill="#334155" font-size="11">• Sistema de Trámites en Línea (ACT-08)</text>
+  <text x="58" y="467" fill="#B45309" font-size="10.5" font-weight="600">Controles: TLS 1.3 · Parcheo CMS · OWASP</text>
+  <text x="58" y="485" fill="#B45309" font-size="10.5" font-weight="600">Aislamiento lógico respecto a la LAN interna</text>
+
+  <rect x="44" y="532" width="280" height="72" rx="8" fill="#FEF3C7" stroke="#B45309" stroke-width="1.5"/>
+  <text x="184" y="554" text-anchor="middle" fill="#92400E" font-size="11.5" font-weight="700">Política Firewall DMZ → VLAN 10</text>
+  <text x="184" y="573" text-anchor="middle" fill="#78350F" font-size="10.5">Solo puerto de BD autorizado y cuenta</text>
+  <text x="184" y="589" text-anchor="middle" fill="#78350F" font-size="10.5">con mínimo privilegio + consultas preparadas</text>
+
+  <rect x="44" y="622" width="280" height="52" rx="8" fill="#FFFFFF" stroke="#D97706" stroke-width="1"/>
+  <text x="184" y="644" text-anchor="middle" fill="#92400E" font-size="11" font-weight="700">Monitoreo Web y Logs</text>
+  <text x="184" y="661" text-anchor="middle" fill="#475569" font-size="10.5">Registro de accesos, errores y bloqueos WAF</text>
+
+  <!-- Core LAN Switch -->
+  <rect x="372" y="340" width="626" height="62" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="2" filter="url(#shadow)"/>
+  <text x="685" y="365" text-anchor="middle" fill="#065F46" font-size="13" font-weight="700">SWITCH PRINCIPAL ADMINISTRABLE — RED LAN (ACT-11)</text>
+  <text x="685" y="385" text-anchor="middle" fill="#047857" font-size="11">Segmentación VLAN · Seguridad de puertos (Port Security) · Puertos sin uso deshabilitados</text>
+
+  <!-- Arrows Firewall -> DMZ & Switch -->
+  <path d="M 430 306 L 430 324 L 184 324 L 184 340" fill="none" stroke="#D97706" stroke-width="2" marker-end="url(#arrowAmber)"/>
+  <path d="M 680 306 L 680 340" fill="none" stroke="#059669" stroke-width="2.2" marker-end="url(#arrowGreen)"/>
+
+  <!-- Zone 3A: VLAN 10 Servers -->
+  <rect x="372" y="426" width="302" height="266" rx="10" fill="#ECFDF5" stroke="#047857" stroke-width="2"/>
+  <text x="388" y="449" fill="#064E3B" font-size="11.5" font-weight="700">VLAN 10 — SERVIDORES Y DATOS (CRÍTICA)</text>
+
+  <rect x="388" y="464" width="270" height="60" rx="7" fill="#FFFFFF" stroke="#047857" stroke-width="1.3"/>
+  <text x="523" y="484" text-anchor="middle" fill="#1E293B" font-size="11.5" font-weight="700">Servidor Archivos / Documental (ACT-03)</text>
+  <text x="523" y="502" text-anchor="middle" fill="#475569" font-size="10.5">Actas, convenios, PDOT · Antivirus/EDR</text>
+  <text x="523" y="517" text-anchor="middle" fill="#047857" font-size="10" font-weight="600">Criticidad CIA: Crítico (9/9)</text>
+
+  <rect x="388" y="536" width="270" height="68" rx="7" fill="#FFFFFF" stroke="#047857" stroke-width="1.3"/>
+  <text x="523" y="556" text-anchor="middle" fill="#1E293B" font-size="11.5" font-weight="700">Bases de Datos (ACT-05 / ACT-06)</text>
+  <text x="523" y="573" text-anchor="middle" fill="#475569" font-size="10.5">BD Ciudadana (LOPDP) + BD Financiera</text>
+  <text x="523" y="591" text-anchor="middle" fill="#047857" font-size="10" font-weight="600">Mínimo privilegio · Cifrado · Auditoría SQL</text>
+
+  <rect x="388" y="616" width="270" height="60" rx="7" fill="#FFFFFF" stroke="#047857" stroke-width="1.3"/>
+  <text x="523" y="636" text-anchor="middle" fill="#1E293B" font-size="11.5" font-weight="700">Autenticación y Directorio (ACT-09)</text>
+  <text x="523" y="654" text-anchor="middle" fill="#475569" font-size="10.5">Identidades, roles, MFA y logs centralizados</text>
+  <text x="523" y="669" text-anchor="middle" fill="#047857" font-size="10" font-weight="600">Criticidad CIA: Crítico (9/9)</text>
+
+  <!-- Zone 3B: VLAN 20/30 Workstations + Physical -->
+  <rect x="696" y="426" width="302" height="266" rx="10" fill="#F0FDF4" stroke="#16A34A" stroke-width="2"/>
+  <text x="712" y="449" fill="#14532D" font-size="11.5" font-weight="700">RED LAN INTERNA — ÁREAS DEL GAD</text>
+
+  <rect x="712" y="464" width="270" height="64" rx="7" fill="#FFFFFF" stroke="#16A34A" stroke-width="1.3"/>
+  <text x="847" y="484" text-anchor="middle" fill="#1E293B" font-size="11.5" font-weight="700">VLAN 20 — Administración (ACT-01)</text>
+  <text x="847" y="501" text-anchor="middle" fill="#475569" font-size="10.5">Presidencia · Vocalías · Secretaría · Financiero</text>
+  <text x="847" y="518" text-anchor="middle" fill="#15803D" font-size="10" font-weight="600">Usuarios estándar · EDR · USB restringido</text>
+
+  <rect x="712" y="540" width="270" height="64" rx="7" fill="#FFFFFF" stroke="#16A34A" stroke-width="1.3"/>
+  <text x="847" y="560" text-anchor="middle" fill="#1E293B" font-size="11.5" font-weight="700">VLAN 30 — Técnica y Atención (ACT-02)</text>
+  <text x="847" y="577" text-anchor="middle" fill="#475569" font-size="10.5">Planificación · Obras · Desarrollo Social</text>
+  <text x="847" y="594" text-anchor="middle" fill="#15803D" font-size="10" font-weight="600">Ventanilla ciudadana separada de Financiero</text>
+
+  <rect x="712" y="616" width="270" height="60" rx="7" fill="#DCFCE7" stroke="#15803D" stroke-width="1.5"/>
+  <text x="847" y="636" text-anchor="middle" fill="#14532D" font-size="11.5" font-weight="700">Cuarto de Comunicaciones (ACT-16)</text>
+  <text x="847" y="653" text-anchor="middle" fill="#166534" font-size="10.5">Rack con cerradura · Bitácora física</text>
+  <text x="847" y="668" text-anchor="middle" fill="#166534" font-size="10.5">UPS respaldo eléctrico · Discos offline</text>
+
+  <!-- Zone 4: Wireless -->
+  <rect x="1024" y="340" width="312" height="352" rx="10" fill="#F5F3FF" stroke="#7C3AED" stroke-width="2"/>
+  <text x="1042" y="364" fill="#4C1D95" font-size="12" font-weight="700">RED INALÁMBRICA Wi-Fi (ACT-12)</text>
+
+  <rect x="1044" y="384" width="272" height="72" rx="8" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.6" filter="url(#shadow)"/>
+  <text x="1180" y="407" text-anchor="middle" fill="#1E293B" font-size="12" font-weight="700">Punto de Acceso Empresarial (AP)</text>
+  <text x="1180" y="425" text-anchor="middle" fill="#475569" font-size="10.5">Firmware actualizado · WPS desactivado</text>
+  <text x="1180" y="442" text-anchor="middle" fill="#6D28D9" font-size="10.5" font-weight="600">Control de potencia y cobertura física</text>
+
+  <rect x="1044" y="484" width="272" height="82" rx="8" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.4"/>
+  <text x="1180" y="506" text-anchor="middle" fill="#1E293B" font-size="11.5" font-weight="700">VLAN 40 — SSID: GAD-Pungala-Corp</text>
+  <text x="1180" y="524" text-anchor="middle" fill="#475569" font-size="10.5">Cifrado WPA2-AES / WPA3</text>
+  <text x="1180" y="541" text-anchor="middle" fill="#475569" font-size="10.5">Equipos institucionales autorizados</text>
+  <text x="1180" y="557" text-anchor="middle" fill="#6D28D9" font-size="10" font-weight="600">Rotación periódica de credenciales</text>
+
+  <rect x="1044" y="592" width="272" height="82" rx="8" fill="#EDE9FE" stroke="#6D28D9" stroke-width="1.4"/>
+  <text x="1180" y="614" text-anchor="middle" fill="#4C1D95" font-size="11.5" font-weight="700">VLAN 50 — SSID: GAD-Pungala-Invitados</text>
+  <text x="1180" y="632" text-anchor="middle" fill="#5B21B6" font-size="10.5">Aislamiento total de clientes (Client Isolation)</text>
+  <text x="1180" y="649" text-anchor="middle" fill="#5B21B6" font-size="10.5">Sin acceso a servidores ni LAN interna</text>
+  <text x="1180" y="665" text-anchor="middle" fill="#5B21B6" font-size="10" font-weight="600">Solo salida controlada a internet</text>
+
+  <!-- Internal Connectors -->
+  <path d="M 523 402 L 523 426" fill="none" stroke="#047857" stroke-width="2" marker-end="url(#arrowGreen)"/>
+  <path d="M 847 402 L 847 426" fill="none" stroke="#16A34A" stroke-width="2" marker-end="url(#arrowGreen)"/>
+  <path d="M 998 371 L 1014 371 L 1014 420 L 1044 420" fill="none" stroke="#7C3AED" stroke-width="2" marker-end="url(#arrowPurple)"/>
+  <path d="M 1180 456 L 1180 484" fill="none" stroke="#7C3AED" stroke-width="1.8" marker-end="url(#arrowPurple)"/>
+  <path d="M 1180 566 L 1180 592" fill="none" stroke="#7C3AED" stroke-width="1.8" stroke-dasharray="4,3" marker-end="url(#arrowPurple)"/>
+  <path d="M 324 568 L 388 568" fill="none" stroke="#B45309" stroke-width="1.8" stroke-dasharray="5,3" marker-end="url(#arrowAmber)"/>
+
+  <!-- Footer / Cross-cutting Controls -->
+  <rect x="24" y="714" width="1312" height="82" rx="10" fill="#FFFFFF" stroke="#475569" stroke-width="1.6" filter="url(#shadow)"/>
+  <text x="44" y="738" fill="#0F172A" font-size="12" font-weight="700">CONTROLES TRANSVERSALES DE SEGURIDAD Y CUMPLIMIENTO (ISO/IEC 27001/27002:2022 · NIST CSF 2.0 · EGSI v3.0 MINTEL · LOPDP)</text>
+  <text x="44" y="760" fill="#334155" font-size="11.2">• Gobernanza y Políticas: Política de contraseñas, uso aceptable, control de cambios y capacitaciones antiphishing para el personal del GAD.</text>
+  <text x="44" y="780" fill="#334155" font-size="11.2">• Resiliencia y Monitoreo: Estrategia de respaldo 3-2-1 (local + nube cifrada + copia offline), pruebas de restauración, parches mensuales y registro centralizado de eventos.</text>
+</svg>

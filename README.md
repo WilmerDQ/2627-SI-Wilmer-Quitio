@@ -15,9 +15,9 @@
 | **Análisis de la guía y hoja de ruta** | Completado | Documentado en este `README.md`. |
 | **Organización / Empresa objetivo** | **Definida** | **GAD Parroquial de Pungalá** (Gobierno Autónomo Descentralizado Parroquial Rural de Pungalá — entidad pública). Las pruebas técnicas se realizarán exclusivamente en entornos controlados y simulados basados en este escenario. |
 | **Estructura de entregas (`entregas/`)** | **Completado** | Creadas 4 entregas parciales e incrementales con sus subcarpetas (`documento/`, `presentacion/`, `guion-video/`, `evidencias/`), `.gitkeep` y `README.md` de alcance por etapa. |
-| **Ejecución de actividades (Fases 1–9)** | **No iniciada** | Escenario y estructura listos; contenido técnico pendiente de iniciar en la Entrega 1. |
+| **Ejecución de actividades (Fases 1–9)** | **En progreso (Entrega 1 completada)** | **Entrega 1 (Fases 1, 2 y 3)** finalizada con informe UEA, diagrama, matrices, presentación y guion. Pendientes Entregas 2, 3 y 4 (Fases 4–9). |
 
-> **Nota importante:** Ninguna de las actividades técnicas ni entregables de las Fases 1 a 9 se ha ejecutado todavía. Todo el desarrollo posterior se hará sobre entornos controlados/simulados modelados a partir del **GAD Parroquial de Pungalá**, respetando el principio ético de no intervenir sistemas reales sin autorización expresa.
+> **Nota ética:** Todo el desarrollo técnico y documental se realiza sobre un entorno controlado y simulado modelado a partir del **GAD Parroquial Rural de Pungalá**, sin ejecutar escaneos ni pruebas sobre sistemas reales de la institución.
 
 ---
 
@@ -156,7 +156,7 @@ El informe final deberá seguir la estructura oficial de la Universidad Estatal 
 | Entrega / Bloque | Semanas sugeridas | Secciones de la guía cubiertas | Carpeta y alcance | Estado |
 | :--- | :---: | :--- | :--- | :---: |
 | **Preparación y escenario** | Semana 1 | Repositorio, guía oficial, hoja de ruta, **GAD Parroquial de Pungalá** y estructura `entregas/` | [`guia/`](guia/) · [`README.md`](README.md) | **Completado** |
-| **Entrega 1 — Fundamentos y riesgos** | Semanas 2–6 | **Fases 1, 2 y 3** (1.1–1.5, 2.1–2.4, 3.1–3.4): entorno, activos CIA, estándares y matriz de riesgos | [`entregas/entrega-1-fundamentos-y-riesgos/`](entregas/entrega-1-fundamentos-y-riesgos/README.md) | `[ ]` Pendiente |
+| **Entrega 1 — Fundamentos y riesgos** | Semanas 2–6 | **Fases 1, 2 y 3** (1.1–1.5, 2.1–2.4, 3.1–3.4): entorno, activos CIA, estándares y matriz de riesgos | [`entregas/entrega-1-fundamentos-y-riesgos/`](entregas/entrega-1-fundamentos-y-riesgos/README.md) | **`[x]` Completada** |
 | **Entrega 2 — Seguridad web** | Semanas 7–8 | **Fase 4** (4.1–4.7): arquitectura web, superficie de ataque, análisis OWASP en laboratorio y desarrollo seguro | [`entregas/entrega-2-seguridad-web/`](entregas/entrega-2-seguridad-web/README.md) | `[ ]` Pendiente |
 | **Entrega 3 — Seguridad en bases de datos** | Semanas 9–10 | **Fase 5** (5.1–5.6): activos de BD, roles/mínimo privilegio, prevención SQLi, backups y hardening | [`entregas/entrega-3-seguridad-bases-datos/`](entregas/entrega-3-seguridad-bases-datos/README.md) | `[ ]` Pendiente |
 | **Entrega 4 — Redes LAN/Wi-Fi + propuesta final** | Semanas 11–16 | **Fases 6, 7, 8 y 9** (6.1–6.6, 7.1–7.5, 8.1–8.4, 9.1–9.3): redes LAN/Wi-Fi, tráfico/logs, propuesta integral, informe final UEA y video (10–15 min) | [`entregas/entrega-4-redes-y-propuesta-final/`](entregas/entrega-4-redes-y-propuesta-final/README.md) | `[ ]` Pendiente |
@@ -169,11 +169,20 @@ El informe final deberá seguir la estructura oficial de la Universidad Estatal 
 2627-SI-Wilmer-Quitio/
 ├── entregas/
 │   ├── entrega-1-fundamentos-y-riesgos/
-│   │   ├── documento/.gitkeep         # Informe de avance 1 (formato UEA)
-│   │   ├── evidencias/.gitkeep        # Diagramas, tablas CIA y matriz de riesgos
-│   │   ├── guion-video/.gitkeep       # Guion cronometrado de exposición
-│   │   ├── presentacion/.gitkeep      # Diapositivas de apoyo
-│   │   └── README.md                  # Alcance: Fases 1, 2 y 3
+│   │   ├── documento/
+│   │   │   └── informe-avance-1-uea.md               # Informe de avance 1 (formato UEA, APA 7)
+│   │   ├── evidencias/
+│   │   │   ├── diagrama-entorno-tecnologico.drawio   # Diagrama editable (Draw.io)
+│   │   │   ├── diagrama-entorno-tecnologico.svg      # Diagrama vectorial listo para visualizar
+│   │   │   ├── inventario-activos-cia.csv / .md      # Inventario y clasificación CIA (16 activos)
+│   │   │   ├── matriz-riesgos.csv / .md              # Matriz 5×5 (12 riesgos) y priorización
+│   │   │   └── tabla-activo-amenaza-control.md       # Tabla relacional (10 controles)
+│   │   ├── guion-video/
+│   │   │   └── guion-cronometrado-entrega-1.md       # Guion cronometrado (6 min)
+│   │   ├── presentacion/
+│   │   │   ├── presentacion-entrega-1.html           # Diapositivas interactivas (10 slides)
+│   │   │   └── presentacion-entrega-1.md             # Esquema en Markdown
+│   │   └── README.md                                 # Alcance completado: Fases 1, 2 y 3
 │   ├── entrega-2-seguridad-web/
 │   │   ├── documento/.gitkeep         # Informe de avance 2 (formato UEA)
 │   │   ├── evidencias/.gitkeep        # Arquitectura web, capturas de lab y checklist OWASP

@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Entrega 1 — Fundamentos y Riesgos | GAD Parroquial de Pungalá (UEA)</title>
+<style>
+  :root {
+    --primary: #0F4C5C;
+    --primary-dark: #09323D;
+    --accent: #059669;
+    --warn: #D97706;
+    --danger: #DC2626;
+    --bg: #F1F5F9;
+    --card: #FFFFFF;
+    --text: #0F172A;
+    --muted: #475569;
+    --border: #CBD5E1;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: #0B1922;
+    color: var(--text);
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .deck {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .slide {
+    display: none;
+    width: 1200px;
+    max-width: 96vw;
+    height: 675px;
+    max-height: 85vh;
+    background: var(--card);
+    border-radius: 14px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    padding: 40px 48px;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow-y: auto;
+    position: relative;
+  }
+  .slide.active { display: flex; }
+  .slide.cover {
+    background: linear-gradient(135deg, #09323D 0%, #0F4C5C 55%, #065F46 100%);
+    color: #FFFFFF;
+    justify-content: center;
+    gap: 22px;
+  }
+  .badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.16);
+    border: 1px solid rgba(255,255,255,0.3);
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.4px;
+    width: fit-content;
+  }
+  .cover h1 { font-size: 40px; line-height: 1.18; font-weight: 800; }
+  .cover h2 { font-size: 21px; font-weight: 400; color: #CBD5E1; line-height: 1.4; }
+  .cover-meta {
+    margin-top: 16px;
+    padding-top: 18px;
+    border-top: 1px solid rgba(255,255,255,0.25);
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    font-size: 14px;
+    color: #E2E8F0;
+  }
+  .cover-meta strong { display: block; color: #6EE7B7; font-size: 12px; text-transform: uppercase; margin-bottom: 3px; }
+  .slide-header {
+    border-bottom: 2px solid #E2E8F0;
+    padding-bottom: 12px;
+    margin-bottom: 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+  .slide-header h2 { font-size: 26px; color: var(--primary); font-weight: 800; }
+  .slide-tag {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: #ECFDF5;
+    border: 1px solid #A7F3D0;
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+  .content { flex: 1; display: flex; flex-direction: column; gap: 16px; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .card {
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-radius: 10px;
+    padding: 16px 18px;
+  }
+  .card h3 { font-size: 15px; color: var(--primary); margin-bottom: 8px; }
+  .card p, .card li { font-size: 13.5px; color: #334155; line-height: 1.5; }
+  .card ul { padding-left: 18px; display: flex; flex-direction: column; gap: 5px; }
+  .kpi {
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-top: 4px solid var(--primary);
+    border-radius: 10px;
+    padding: 14px 16px;
+    text-align: center;
+  }
+  .kpi.crit { border-top-color: var(--danger); }
+  .kpi.high { border-top-color: var(--warn); }
+  .kpi.ok { border-top-color: var(--accent); }
+  .kpi .num { font-size: 32px; font-weight: 800; color: var(--text); }
+  .kpi .lbl { font-size: 12.5px; color: var(--muted); margin-top: 4px; }
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  th { background: var(--primary); color: #FFF; padding: 8px 10px; text-align: left; }
+  td { padding: 7px 10px; border-bottom: 1px solid #E2E8F0; color: #1E293B; }
+  tr:nth-child(even) td { background: #F8FAFC; }
+  .pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font-weight: 700; font-size: 11px; }
+  .pill.crit { background: #FEE2E2; color: #991B1B; }
+  .pill.high { background: #FEF3C7; color: #92400E; }
+  .pill.med { background: #E0F2FE; color: #075985; }
+  .diagram-wrap {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #F8FAFC;
+    border: 1px solid #CBD5E1;
+    border-radius: 10px;
+    padding: 8px;
+    overflow: hidden;
+  }
+  .diagram-wrap img { max-width: 100%; max-height: 470px; object-fit: contain; }
+  .footer {
+    margin-top: 12px;
+    padding-top: 8px;
+    border-top: 1px solid #E2E8F0;
+    display: flex;
+    justify-content: space-between;
+    font-size: 11.5px;
+    color: var(--muted);
+  }
+  .controls {
+    height: 52px;
+    background: #0F172A;
+    border-top: 1px solid #1E293B;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    color: #CBD5E1;
+    font-size: 13px;
+  }
+  .controls button {
+    background: #1E293B;
+    color: #F8FAFC;
+    border: 1px solid #334155;
+    padding: 7px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+  }
+  .controls button:hover { background: var(--primary); border-color: var(--accent); }
+  @media print {
+    body { background: #FFF; height: auto; overflow: visible; }
+    .controls { display: none; }
+    .deck { display: block; padding: 0; }
+    .slide { display: flex !important; width: 100%; height: 100vh; max-width: none; max-height: none; box-shadow: none; border-radius: 0; page-break-after: always; }
+  }
+</style>
+</head>
+<body>
+<div class="deck">
+
+  <!-- Slide 1: Cover -->
+  <section class="slide cover active">
+    <div class="badge">Universidad Estatal Amazónica · Seguridad Informática (UEA-L-UFPTI-015)</div>
+    <h1>Entrega 1: Fundamentos, Estándares y Gestión de Riesgos</h1>
+    <h2>Diseño de un esquema integral de seguridad informática en un entorno controlado modelado para el <strong>GAD Parroquial Rural de Pungalá</strong></h2>
+    <div class="cover-meta">
+      <div><strong>Estudiante</strong>Wilmer Quitio</div>
+      <div><strong>Bloque / Fases</strong>Bloque 1 · Fases 1, 2 y 3 (1.1–3.4)</div>
+      <div><strong>Escenario</strong>Riobamba, Chimborazo · Entorno Controlado</div>
+    </div>
+  </section>
+
+  <!-- Slide 2: Contexto -->
+  <section class="slide">
+    <div class="slide-header">
+      <h2>1. Contexto Organizacional — GAD Parroquial de Pungalá</h2>
+      <span class="slide-tag">Fase 1 · 1.1 – 1.2</span>
+    </div>
+    <div class="content">
+      <div class="grid-4">
+        <div class="kpi"><div class="num">26</div><div class="lbl">Comunidades rurales (Pungalá, Alao y Puruhay)</div></div>
+        <div class="kpi ok"><div class="num">18–25</div><div class="lbl">Usuarios internos modelados en sede</div></div>
+        <div class="kpi"><div class="num">6</div><div class="lbl">Áreas operativas y de gestión pública</div></div>
+        <div class="kpi high"><div class="num">100%</div><div class="lbl">Enfoque ético en entorno controlado</div></div>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Competencias e Infraestructura Modelada</h3>
+          <ul>
+            <li><strong>Competencias COOTAD:</strong> PDOT, obras/vialidad rural, fomento productivo, conservación hídrica y acción social.</li>
+            <li><strong>Sistemas clave:</strong> Portal LOTAIP, trámites ciudadanos, gestión documental, contabilidad y accesos estatales (<strong>SERCOP, eSIGEF, Quipux</strong>).</li>
+            <li><strong>Conectividad:</strong> LAN en cabecera parroquial, Wi-Fi institucional/invitados y laptops de técnicos en campo.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Necesidades Críticas de Protección</h3>
+          <ul>
+            <li><strong>LOPDP (Ecuador):</strong> Resguardo de datos personales de habitantes y beneficiarios.</li>
+            <li><strong>Integridad fiscal:</strong> Protección de actas, convenios y presupuestos auditables por Contraloría.</li>
+            <li><strong>Continuidad rural:</strong> Resiliencia ante cortes eléctricos y amenazas de ransomware.</li>
+            <li><strong>Delimitación ética:</strong> Cero pruebas o escaneos sobre sistemas reales sin autorización.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer"><span>GAD Parroquial Rural de Pungalá — Entrega 1</span><span>Diapositiva 2 / 10</span></div>
+  </section>
+
+  <!-- Slide 3: Inventario CIA -->
+  <section class="slide">
+    <div class="slide-header">
+      <h2>2. Inventario y Clasificación de Activos (Criterios CIA)</h2>
+      <span class="slide-tag">Fase 1 · 1.3 – 1.4</span>
+    </div>
+    <div class="content">
+      <div class="grid-3">
+        <div class="kpi crit"><div class="num">7 (43.8%)</div><div class="lbl">Activos Críticos (Puntaje CIA = 9/9)</div></div>
+        <div class="kpi high"><div class="num">8 (50.0%)</div><div class="lbl">Activos Altos (Puntaje CIA = 7–8)</div></div>
+        <div class="kpi ok"><div class="num">1 (6.2%)</div><div class="lbl">Activos Medios (Puntaje CIA = 6)</div></div>
+      </div>
+      <table>
+        <thead>
+          <tr><th>ID</th><th>Activos Más Críticos (9/9)</th><th>Categoría</th><th>C</th><th>I</th><th>D</th><th>Criticidad</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>ACT-03</td><td>Servidor local de archivos y gestión documental</td><td>Servidores</td><td>3</td><td>3</td><td>3</td><td><span class="pill crit">Crítico</span></td></tr>
+          <tr><td>ACT-05</td><td>Base de datos ciudadana de trámites y beneficiarios</td><td>Bases de datos</td><td>3</td><td>3</td><td>3</td><td><span class="pill crit">Crítico</span></td></tr>
+          <tr><td>ACT-06</td><td>Base de datos financiera, presupuestaria y talento humano</td><td>Bases de datos</td><td>3</td><td>3</td><td>3</td><td><span class="pill crit">Crítico</span></td></tr>
+          <tr><td>ACT-08</td><td>Sistema web de trámites y solicitudes parroquiales</td><td>Aplicaciones web</td><td>3</td><td>3</td><td>3</td><td><span class="pill crit">Crítico</span></td></tr>
+          <tr><td>ACT-09</td><td>Sistema de autenticación y directorio de usuarios</td><td>Autenticación</td><td>3</td><td>3</td><td>3</td><td><span class="pill crit">Crítico</span></td></tr>
+          <tr><td>ACT-14 / 15</td><td>Correo/respaldos nube y accesos SERCOP, eSIGEF, Quipux</td><td>Servicios nube</td><td>3</td><td>3</td><td>3</td><td><span class="pill crit">Crítico</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="footer"><span>Fuente: evidencias/inventario-activos-cia.csv (16 activos evaluados)</span><span>Diapositiva 3 / 10</span></div>
+  </section>
+
+  <!-- Slide 4: Diagrama -->
+  <section class="slide">
+    <div class="slide-header">
+      <h2>3. Diagrama General del Entorno Tecnológico Propuesto</h2>
+      <span class="slide-tag">Fase 1 · 1.5</span>
+    </div>
+    <div class="content">
+      <div class="diagram-wrap">
+        <img src="../evidencias/diagrama-entorno-tecnologico.svg" alt="Diagrama del entorno tecnológico del GAD Parroquial de Pungalá">
+      </div>
+    </div>
+    <div class="footer"><span>Editable disponible en evidencias/diagrama-entorno-tecnologico.drawio</span><span>Diapositiva 4 / 10</span></div>
+  </section>
+
+  <!-- Slide 5: Fundamentos y Estándares -->
+  <section class="slide">
+    <div class="slide-header">
+      <h2>4. Fundamentos, Modelos y Estándares Aplicados</h2>
+      <span class="slide-tag">Fase 2 · 2.1 – 2.2</span>
+    </div>
+    <div class="content">
+      <div class="grid-2">
+        <div class="card">
+          <h3>8 Principios de Seguridad en el GAD</h3>
+          <ul>
+            <li><strong>Confidencialidad:</strong> Datos LOPDP y credenciales restringidas.</li>
+            <li><strong>Integridad:</strong> Actas, LOTAIP y presupuestos inalterables.</li>
+            <li><strong>Disponibilidad:</strong> Continuidad en ventanilla y servicios web.</li>
+            <li><strong>Autenticación y Autorización:</strong> MFA + mínimo privilegio por área.</li>
+            <li><strong>Trazabilidad y No Repudio:</strong> Logs de auditoría y firma/registro en Quipux.</li>
+            <li><strong>Continuidad:</strong> UPS rural + copias de seguridad 3-2-1 verificadas.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Alineación Normativa e Internacional (2022–2024)</h3>
+          <ul>
+            <li><strong>ISO/IEC 27001:2022:</strong> Gobierno del SGSI y mejora continua.</li>
+            <li><strong>ISO/IEC 27002:2022:</strong> Catálogo de controles organizacionales, físicos y tecnológicos.</li>
+            <li><strong>NIST CSF 2.0 (2024):</strong> Funciones <em>Gobernar, Identificar, Proteger, Detectar, Responder y Recuperar</em>.</li>
+            <li><strong>ISO/IEC 27005:2022:</strong> Metodología estructurada de evaluación de riesgos.</li>
+            <li><strong>EGSI v3.0 (MINTEL, 2024) y LOPDP (2023):</strong> Cumplimiento técnico-legal ecuatoriano.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer"><span>Referencias vigentes ≤ 5 años (Norma APA 7ma. Edición)</span><span>Diapositiva 5 / 10</span></div>
+  </section>
+
+  <!-- Slide 6: Medidas Físicas y Lógicas -->
+  <section class="slide">
+    <div class="slide-header">
+      <h2>5. Medidas de Seguridad Física y Lógica + Controles Clave</h2>
+      <span class="slide-tag">Fase 2 · 2.3 – 2.4</span>
+    </div>
+    <div class="content">
+      <div class="grid-2">
+        <div class="card">
+          <h3>Seguridad Física y Resiliencia</h3>
+          <ul>
+            <li><strong>Control físico:</strong> Rack con cerradura, control de llaves y bitácora de acceso.</li>
+            <li><strong>Protección eléctrica:</strong> UPS dimensionado y supresores ante cortes rurales.</li>
+            <li><strong>Backups 3-2-1:</strong> Local + nube cifrada + copia offline probada periódicamente.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Seguridad Lógica y de Red</h3>
+          <ul>
+            <li><strong>Identidad:</strong> MFA obligatorio, contraseñas ≥ 12 caracteres y cuentas sin admin local.</li>
+            <li><strong>Endpoints y Parches:</strong> Antivirus/EDR centralizado y actualización mensual.</li>
+            <li><strong>Red y Cifrado:</strong> 5 VLAN + DMZ, WPA2/WPA3, HTTPS/TLS 1.3, VPN y BitLocker en laptops.</li>
+            <li><strong>Auditoría:</strong> Registro centralizado de eventos de firewall, web y BD.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Síntesis de Tabla Relacional (Actividad 2.4 — 10 asociaciones)</h3>
+        <p>Cada activo crítico fue vinculado explícitamente con su <strong>amenaza</strong>, <strong>vulnerabilidad</strong>, <strong>impacto</strong> y <strong>control ISO 27002 / NIST</strong> (detalle completo en <code>evidencias/tabla-activo-amenaza-control.md</code>).</p>
+      </div>
+    </div>
+    <div class="footer"><span>Controles proporcionales a la realidad operativa de un GAD parroquial</span><span>Diapositiva 6 / 10</span></div>
+  </section>
+
+  <!-- Slide 7: Amenazas y Atacantes -->
+  <section class="slide">
+    <div class="slide-header">
+      <h2>6. Amenazas Identificadas y Perfiles de Atacantes</h2>
+      <span class="slide-tag">Fase 3 · 3.1 – 3.2</span>
+    </div>
+    <div class="content">
+      <div class="grid-2">
+        <div class="card">
+          <h3>11 Amenazas Evaluadas</h3>
+          <ul>
+            <li><strong>Externas técnicas:</strong> Malware/ransomware, ataques a servicios web, ataques a bases de datos e interceptación Wi-Fi.</li>
+            <li><strong>Contra personas e identidad:</strong> Phishing, robo de credenciales e ingeniería social.</li>
+            <li><strong>Internas y operativas:</strong> Accesos no autorizados, pérdida de información, errores humanos y fallas de configuración.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>7 Perfiles de Posibles Atacantes</h3>
+          <ul>
+            <li><strong>Ciberdelincuente:</strong> Busca rescate (ransomware) o fraude con credenciales.</li>
+            <li><strong>Bot automatizado:</strong> Escanea CMS y puertos expuestos 24/7.</li>
+            <li><strong>Atacante externo / Competidor desleal:</strong> Explotación web/BD o interés en contrataciones.</li>
+            <li><strong>Usuario interno negligente / malintencionado:</strong> Errores USB/clics o abuso de privilegios.</li>
+            <li><strong>Actor oportunista:</strong> Aprovecha Wi-Fi sin aislar o laptops en campo.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer"><span>Cobertura completa de los 11 vectores y 7 perfiles exigidos en la guía</span><span>Diapositiva 7 / 10</span></div>
+  </section>
+
+  <!-- Slide 8: Matriz de Riesgos -->
+  <section class="slide">
+    <div class="slide-header">
+      <h2>7. Matriz Cuantitativa de Riesgos (Escala 5 × 5)</h2>
+      <span class="slide-tag">Fase 3 · 3.3</span>
+    </div>
+    <div class="content">
+      <div class="grid-3">
+        <div class="kpi crit"><div class="num">4 (33.3%)</div><div class="lbl">Riesgos Críticos (15–25)</div></div>
+        <div class="kpi high"><div class="num">5 (41.7%)</div><div class="lbl">Riesgos Altos (10–14)</div></div>
+        <div class="kpi ok"><div class="num">3 (25.0%)</div><div class="lbl">Riesgos Medios (5–9)</div></div>
+      </div>
+      <table>
+        <thead>
+          <tr><th>ID</th><th>Activo Afectado</th><th>Amenaza Principal</th><th>P</th><th>I</th><th>P×I</th><th>Nivel</th><th>Control Clave</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>R-01</strong></td><td>Servidor archivos y BD</td><td>Malware / Ransomware</td><td>4</td><td>5</td><td><strong>20</strong></td><td><span class="pill crit">Crítico</span></td><td>EDR + Backups 3-2-1 offline</td></tr>
+          <tr><td><strong>R-02</strong></td><td>Auth / SERCOP / eSIGEF</td><td>Phishing y robo credenciales</td><td>4</td><td>5</td><td><strong>20</strong></td><td><span class="pill crit">Crítico</span></td><td>MFA + SPF/DKIM/DMARC</td></tr>
+          <tr><td><strong>R-04</strong></td><td>Trámites web y LOTAIP</td><td>Ataques web (XSS / CMS)</td><td>4</td><td>4</td><td><strong>16</strong></td><td><span class="pill crit">Crítico</span></td><td>Parcheo + HTTPS + WAF</td></tr>
+          <tr><td><strong>R-03</strong></td><td>BD ciudadana y trámites</td><td>Inyección SQL / extracción</td><td>3</td><td>5</td><td><strong>15</strong></td><td><span class="pill crit">Crítico</span></td><td>Consultas preparadas + min. priv.</td></tr>
+          <tr><td><strong>R-05–09</strong></td><td>LAN, Wi-Fi, Campo, Correo</td><td>Intrusión, cortes, robo móvil</td><td>3–4</td><td>3–4</td><td><strong>12</strong></td><td><span class="pill high">Alto</span></td><td>VLAN, WPA3, UPS, BitLocker</td></tr>
+          <tr><td><strong>R-10–12</strong></td><td>PCs, Servicios, Rack</td><td>Errores, puertos, acceso físico</td><td>2–4</td><td>2–4</td><td><strong>8–9</strong></td><td><span class="pill med">Medio</span></td><td>Hardening, sin admin, cerradura</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="footer"><span>Detalle completo en evidencias/matriz-riesgos.csv y matriz-riesgos.md</span><span>Diapositiva 8 / 10</span></div>
+  </section>
+
+  <!-- Slide 9: Priorización -->
+  <section class="slide">
+    <div class="slide-header">
+      <h2>8. Priorización y Estrategia de Tratamiento</h2>
+      <span class="slide-tag">Fase 3 · 3.4</span>
+    </div>
+    <div class="content">
+      <div class="grid-3">
+        <div class="card" style="border-top:4px solid #DC2626;">
+          <h3>Prioridad 1 — Inmediata (0–30 días)</h3>
+          <p><strong>Riesgos Críticos:</strong> R-01, R-02, R-04, R-03.</p>
+          <ul style="margin-top:8px;">
+            <li><strong>Preventivos:</strong> MFA, EDR, parches web y consultas preparadas.</li>
+            <li><strong>Correctivos:</strong> Respaldos 3-2-1 con copia offline probada.</li>
+            <li><strong>Monitoreo:</strong> Alertas de inicio de sesión y logs web/BD.</li>
+          </ul>
+        </div>
+        <div class="card" style="border-top:4px solid #D97706;">
+          <h3>Prioridad 2 — Corto Plazo (1–3 meses)</h3>
+          <p><strong>Riesgos Altos:</strong> R-05, R-06, R-07, R-08, R-09.</p>
+          <ul style="margin-top:8px;">
+            <li><strong>Preventivos:</strong> VLAN + ACL, Wi-Fi invitados aislado, BitLocker + VPN y doble verificación.</li>
+            <li><strong>Correctivos:</strong> UPS en rack y backups automáticos con versionado.</li>
+          </ul>
+        </div>
+        <div class="card" style="border-top:4px solid #0284C7;">
+          <h3>Prioridad 3 — Mediano Plazo (3–6 meses)</h3>
+          <p><strong>Riesgos Medios:</strong> R-10, R-11, R-12.</p>
+          <ul style="margin-top:8px;">
+            <li><strong>Preventivos:</strong> Hardening de puertos, retiro de admin local y cerradura/bitácora del rack.</li>
+            <li><strong>Monitoreo:</strong> Revisión periódica de registros y auditorías internas.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer"><span>Balance entre controles preventivos, correctivos y de monitoreo</span><span>Diapositiva 9 / 10</span></div>
+  </section>
+
+  <!-- Slide 10: Conclusiones y Siguiente Entrega -->
+  <section class="slide">
+    <div class="slide-header">
+      <h2>9. Conclusiones y Próximo Paso (Entrega 2)</h2>
+      <span class="slide-tag">Cierre Entrega 1</span>
+    </div>
+    <div class="content">
+      <div class="grid-2">
+        <div class="card">
+          <h3>Conclusiones Principales</h3>
+          <ul>
+            <li>El <strong>43.8 % de los activos</strong> del GAD Parroquial de Pungalá son críticos (bases de datos, gestión documental, autenticación y accesos estatales).</li>
+            <li>El <strong>75 % de los riesgos</strong> se concentran en niveles Crítico y Alto, encabezados por ransomware, phishing/robo de credenciales y ataques web/BD.</li>
+            <li>Adoptar <strong>ISO/IEC 27001/27002:2022, NIST CSF 2.0, EGSI v3.0 y LOPDP</strong> permite priorizar controles viables y de alto impacto.</li>
+          </ul>
+        </div>
+        <div class="card" style="background:#ECFDF5; border-color:#6EE7B7;">
+          <h3>Continuidad Incremental → Entrega 2</h3>
+          <ul>
+            <li><strong>Bloque 2 — Seguridad para Sistemas Web (Fase 4):</strong></li>
+            <li>Diseño de arquitectura segura del portal y sistema de trámites.</li>
+            <li>Mapeo de superficie de ataque y vulnerabilidades OWASP.</li>
+            <li>Pruebas controladas en laboratorio académico autorizado (OWASP ZAP / DVWA / Juice Shop).</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer"><span>Gracias por su atención — Wilmer Quitio · UEA</span><span>Diapositiva 10 / 10</span></div>
+  </section>
+
+</div>
+
+<div class="controls">
+  <button id="prev">← Anterior</button>
+  <span id="counter">Diapositiva 1 de 10</span>
+  <button id="next">Siguiente →</button>
+  <button onclick="window.print()">Imprimir / PDF</button>
+</div>
+
+<script>
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  let idx = 0;
+  function show(n) {
+    idx = (n + slides.length) % slides.length;
+    slides.forEach((s, i) => s.classList.toggle('active', i === idx));
+    document.getElementById('counter').textContent = `Diapositiva ${idx + 1} de ${slides.length}`;
+  }
+  document.getElementById('prev').onclick = () => show(idx - 1);
+  document.getElementById('next').onclick = () => show(idx + 1);
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === ' ') show(idx + 1);
+    if (e.key === 'ArrowLeft') show(idx - 1);
+  });
+</script>
+</body>
+</html>
